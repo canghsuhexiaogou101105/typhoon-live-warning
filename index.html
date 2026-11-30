@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="面向沿海居民的台风实况与分级预警演示页面，所有数据均为虚构演示。"
+    />
+    <meta name="theme-color" content="#17383c" />
+    <title>台风实况与分级预警 · 演示页面</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <svg class="icon-library" aria-hidden="true">
+      <symbol id="icon-wind" viewBox="0 0 24 24">
+        <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+        <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+        <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path
+          d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"
+        />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="icon-navigation" viewBox="0 0 24 24">
+        <polygon points="3 11 22 2 13 21 11 13 3 11" />
+      </symbol>
+      <symbol id="icon-gauge" viewBox="0 0 24 24">
+        <path d="m12 14 4-4" />
+        <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+      </symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="m8.59 13.51 6.83 3.98" />
+        <path d="m15.41 6.51-6.82 3.98" />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="icon-waves" viewBox="0 0 24 24">
+        <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        <path d="M2 12c.6.5 1.2 1 2.5 1C7 13 7 11 9.5 11c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        <path d="M2 18c.6.5 1.2 1 2.5 1C7 19 7 17 9.5 17c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+      </symbol>
+      <symbol id="icon-route" viewBox="0 0 24 24">
+        <circle cx="6" cy="19" r="3" />
+        <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+        <circle cx="18" cy="5" r="3" />
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24">
+        <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.9a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+        <path d="m3 12 8.58 3.9a2 2 0 0 0 1.66 0L22 12" />
+        <path d="m3 17 8.58 3.9a2 2 0 0 0 1.66 0L22 17" />
+      </symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24">
+        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+        <path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+      </symbol>
+      <symbol id="icon-radio" viewBox="0 0 24 24">
+        <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+        <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+        <circle cx="12" cy="12" r="2" />
+        <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+        <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+      <symbol id="icon-crosshair" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M22 12h-4" />
+        <path d="M6 12H2" />
+        <path d="M12 6V2" />
+        <path d="M12 22v-4" />
+      </symbol>
+    </svg>
+
+    <div class="demo-band" role="note">
+      <div class="demo-band__inner">
+        <span class="demo-band__tag">演示模式</span>
+        <span>本页所有台风、路径、预警与时间均为虚构数据，不得用于避险决策。</span>
+        <a href="#source-disclaimer">查看数据说明</a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="台风实况首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42">
+              <path d="M23 7c8 1 12 8 9 15-3 7-12 9-18 4-6-5-3-14 4-16 5-2 10 2 9 7-1 4-6 6-9 4" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>台风实况</strong>
+            <small>沿海预警信息台</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="页面导航">
+          <a class="is-active" href="#overview">实况</a>
+          <a href="#track">路径</a>
+          <a href="#warnings">预警</a>
+          <a href="#actions">避险</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="location-chip">
+            <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+            <span>
+              <small>关注地区</small>
+              <strong>蓝湾市（演示）</strong>
+            </span>
+          </div>
+          <button class="button button--dark share-button" id="shareButton" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-share"></use></svg>
+            <span>分享简报</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-shell">
+        <div class="data-status" aria-label="数据状态">
+          <div>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>当前活动台风（演示）</span>
+            <span class="code">DEMO-2026-12</span>
+          </div>
+          <div class="data-status__time">
+            <svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>
+            演示数据时间：2026-11-30 08:00
+          </div>
+        </div>
+
+        <div class="dashboard-grid" id="overview">
+          <section class="storm-panel" aria-labelledby="storm-name">
+            <div class="storm-heading">
+              <div>
+                <p class="eyebrow">西北太平洋 · 活动台风</p>
+                <div class="storm-title-row">
+                  <h1 id="storm-name">青鸥</h1>
+                  <div class="storm-name-en">
+                    <span>QING'OU</span>
+                    <small>DEMO</small>
+                  </div>
+                </div>
+                <div class="storm-tags">
+                  <span>第 12 号</span>
+                  <span>强台风级</span>
+                  <span class="tag-demo">演示数据</span>
+                </div>
+              </div>
+
+              <div class="active-alert" aria-label="当前演示预警等级为橙色">
+                <span class="active-alert__icon">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+                </span>
+                <span>
+                  <small>蓝湾市当前预警</small>
+                  <strong>橙色预警</strong>
+                </span>
+              </div>
+            </div>
+
+            <dl class="core-stats">
+              <div class="core-stat">
+                <dt>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+                  现在在哪里
+                </dt>
+                <dd>西北太平洋</dd>
+                <p>蓝湾市东南约 420 公里</p>
+              </div>
+              <div class="core-stat">
+                <dt>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-navigation"></use></svg>
+                  往哪里走
+                </dt>
+                <dd>西北偏西</dd>
+                <p>移动速度约 18 公里/小时</p>
+              </div>
+              <div class="core-stat">
+                <dt>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-wind"></use></svg>
+                  风力多大
+                </dt>
+                <dd>48 <span>米/秒</span></dd>
+                <p>15 级 · 阵风 58 米/秒</p>
+              </div>
+              <div class="core-stat">
+                <dt>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-gauge"></use></svg>
+                  中心气压
+                </dt>
+                <dd>935 <span>hPa</span></dd>
+                <p>过去 6 小时减弱 3 hPa</p>
+              </div>
+            </dl>
+
+            <div class="data-provenance">
+              <span>
+                <strong>数据状态</strong>
+                演示快照，非真实气象数据
+              </span>
+              <span>
+                <strong>来源</strong>
+                本站虚构样例
+              </span>
+              <a href="#source-disclaimer">
+                使用边界
+                <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+              </a>
+            </div>
+          </section>
+
+          <aside class="warning-panel" id="warnings" aria-labelledby="warning-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">蓝湾市（演示）</p>
+                <h2 id="warning-title">预警信息</h2>
+              </div>
+              <span class="count-badge">3 条生效</span>
+            </div>
+
+            <div class="warning-scale" aria-label="台风预警颜色等级">
+              <span class="level level--blue">蓝</span>
+              <span class="level level--yellow">黄</span>
+              <span class="level level--orange is-current">橙</span>
+              <span class="level level--red">红</span>
+              <p><strong>橙色</strong>为当前演示等级</p>
+            </div>
+
+            <article class="primary-warning">
+              <div class="warning-meta">
+                <span class="warning-label warning-label--orange">
+                  <span aria-hidden="true"></span>
+                  橙色
+                </span>
+                <span>当前生效 · 演示</span>
+              </div>
+              <h3>台风橙色预警</h3>
+              <p>
+                虚构预警示例：预计未来 12 小时，蓝湾市沿海及附近海域风雨将明显增强，请关注官方更新。
+              </p>
+              <dl class="warning-details">
+                <div>
+                  <dt>发布单位</dt>
+                  <dd>蓝湾市气象台（虚构）</dd>
+                </div>
+                <div>
+                  <dt>发布时间</dt>
+                  <dd>11 月 30 日 07:40</dd>
+                </div>
+                <div>
+                  <dt>预计有效</dt>
+                  <dd>至 11 月 30 日 20:00</dd>
+                </div>
+              </dl>
+            </article>
+
+            <ul class="warning-list" aria-label="其他演示预警">
+              <li>
+                <span class="warning-label warning-label--yellow" aria-label="黄色预警">
+                  <span aria-hidden="true"></span>
+                  黄色
+                </span>
+                <div>
+                  <strong>海浪黄色预警（演示）</strong>
+                  <p>近岸海域可能出现较大浪高，请远离礁石和堤岸。</p>
+                </div>
+                <span class="warning-time">06:30</span>
+              </li>
+              <li>
+                <span class="warning-label warning-label--blue" aria-label="蓝色预警">
+                  <span aria-hidden="true"></span>
+                  蓝色
+                </span>
+                <div>
+                  <strong>风暴潮蓝色预警（演示）</strong>
+                  <p>低洼岸段需留意潮位变化，服从属地安排。</p>
+                </div>
+                <span class="warning-time">06:45</span>
+              </li>
+            </ul>
+
+            <p class="warning-footnote">
+              以上单位、时间与预警内容均为虚构，仅用于展示分级预警界面。
+            </p>
+          </aside>
+        </div>
+
+        <section class="map-section" id="track" aria-labelledby="track-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">路径与影响范围</p>
+              <h2 id="track-title">台风路径示意图</h2>
+            </div>
+            <div class="map-tools" role="group" aria-label="地图图层">
+              <button class="tool-button is-active" type="button" data-layer="path" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#icon-route"></use></svg>
+                路径
+              </button>
+              <button class="tool-button is-active" type="button" data-layer="wind" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#icon-wind"></use></svg>
+                风圈
+              </button>
+              <button class="tool-button is-active" type="button" data-layer="warning" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg>
+                预警区
+              </button>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <div class="map-canvas">
+              <svg
+                id="typhoonMap"
+                viewBox="0 0 1000 580"
+                role="img"
+                aria-labelledby="map-title map-description"
+              >
+                <title id="map-title">演示台风青鸥的路径示意图</title>
+                <desc id="map-description">
+                  虚构台风从西北太平洋向西北偏西方向移动，预计靠近台湾东北部及福建、浙江沿海。
+                  地图为示意图，不代表真实地理测绘。
+                </desc>
+                <defs>
+                  <pattern id="seaGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+                    <path d="M 50 0 L 0 0 0 50" class="sea-grid-line" />
+                  </pattern>
+                  <pattern id="warningHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <line x1="0" y1="0" x2="0" y2="16" class="warning-hatch-line" />
+                  </pattern>
+                  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#17383c" flood-opacity="0.13" />
+                  </filter>
+                </defs>
+
+                <rect class="sea-base" width="1000" height="580" rx="8" />
+                <rect class="sea-grid" width="1000" height="580" fill="url(#seaGrid)" />
+
+                <g class="map-coordinates" aria-hidden="true">
+                  <text x="40" y="58">30°N</text>
+                  <text x="40" y="198">25°N</text>
+                  <text x="40" y="338">20°N</text>
+                  <text x="40" y="478">15°N</text>
+                  <text x="905" y="555">135°E</text>
+                  <text x="745" y="555">125°E</text>
+                  <text x="585" y="555">115°E</text>
+                </g>
+
+                <g class="map-area-warning" id="warningLayer">
+                  <path
+                    class="warning-area-fill"
+                    d="M250 90 C335 80 410 130 435 220 C456 300 415 390 345 440 C285 483 220 430 205 350 C190 270 210 160 250 90Z"
+                  />
+                  <path
+                    class="warning-area-fill warning-area-fill--inner"
+                    d="M282 135 C345 132 386 174 397 238 C406 298 377 356 330 390 C291 418 252 376 243 320 C235 260 250 184 282 135Z"
+                  />
+                  <path
+                    class="warning-area-outline"
+                    d="M250 90 C335 80 410 130 435 220 C456 300 415 390 345 440 C285 483 220 430 205 350 C190 270 210 160 250 90Z"
+                  />
+                </g>
+
+                <g class="map-land">
+                  <path
+                    d="M0 0H282C292 44 271 80 284 112C299 147 278 182 268 220C258 257 292 291 283 338C274 386 241 398 219 438C198 477 153 515 105 544C66 567 35 575 0 580Z"
+                  />
+                  <path
+                    d="M430 326C449 291 481 277 503 292C526 308 523 350 509 382C496 412 470 430 448 415C426 400 417 355 430 326Z"
+                  />
+                  <path
+                    d="M226 462C241 451 258 458 261 474C264 492 250 507 235 503C220 499 214 476 226 462Z"
+                  />
+                </g>
+
+                <g class="map-labels" aria-hidden="true">
+                  <text class="province-label" x="110" y="105">浙 江</text>
+                  <text class="province-label" x="100" y="230">福 建</text>
+                  <text class="province-label" x="80" y="375">广 东</text>
+                  <text class="place-label" x="470" y="363">台 湾</text>
+                  <text class="place-label" x="232" y="492">海 南</text>
+                  <text class="sea-label sea-label--large" x="590" y="110">东 海</text>
+                  <text class="sea-label sea-label--large" x="705" y="410">西北太平洋</text>
+                  <text class="sea-label" x="480" y="485">南 海</text>
+                  <text class="city-map-label" x="264" y="214">蓝湾市（演示）</text>
+                  <circle class="city-map-dot" cx="258" cy="238" r="5" />
+                  <path class="city-map-pulse" d="M258 238m-12 0a12 12 0 1 0 24 0a12 12 0 1 0-24 0" />
+                </g>
+
+                <g class="wind-layer" id="windLayer">
+                  <ellipse class="wind-radius wind-radius--7" cx="818" cy="222" rx="158" ry="126" />
+                  <ellipse class="wind-radius wind-radius--10" cx="818" cy="222" rx="98" ry="79" />
+                  <ellipse class="wind-radius wind-radius--12" cx="818" cy="222" rx="48" ry="38" />
+                </g>
+
+                <g class="track-layer" id="pathLayer">
+                  <path class="track-uncertainty" d="M818 222 C743 228 690 256 631 278 C567 302 514 325 454 354 C402 378 353 386 306 382" />
+                  <path class="track-line" d="M818 222 C743 228 690 256 631 278 C567 302 514 325 454 354 C402 378 353 386 306 382" />
+                </g>
+
+                <g class="storm-current" filter="url(#softShadow)" aria-hidden="true">
+                  <circle cx="818" cy="222" r="34" class="storm-halo" />
+                  <g class="storm-spiral">
+                    <path d="M818 194c18 1 28 17 22 31-7 16-29 18-40 4-10-14 1-31 17-31 11 0 18 8 17 17-1 8-11 13-18 9" />
+                  </g>
+                  <circle cx="818" cy="222" r="4.5" class="storm-eye" />
+                  <text x="818" y="276" text-anchor="middle" class="storm-map-label">青鸥 · 48 m/s</text>
+                </g>
+
+                <g class="forecast-points" aria-label="可选择的路径节点">
+                  <g class="forecast-point is-active" data-point="current" tabindex="0" role="button" aria-label="当前节点，11月30日08时" aria-pressed="true">
+                    <circle class="point-hit" cx="818" cy="222" r="64" />
+                    <circle class="point-ring" cx="818" cy="222" r="9" />
+                    <circle cx="818" cy="222" r="3" class="point-core" />
+                  </g>
+                  <g class="forecast-point" data-point="p12" tabindex="0" role="button" aria-label="12小时后节点，11月30日20时" aria-pressed="false">
+                    <circle class="point-hit" cx="690" cy="256" r="64" />
+                    <circle class="point-ring" cx="690" cy="256" r="9" />
+                    <circle cx="690" cy="256" r="3" class="point-core" />
+                  </g>
+                  <g class="forecast-point" data-point="p24" tabindex="0" role="button" aria-label="24小时后节点，12月1日08时" aria-pressed="false">
+                    <circle class="point-hit" cx="567" cy="302" r="64" />
+                    <circle class="point-ring" cx="567" cy="302" r="9" />
+                    <circle cx="567" cy="302" r="3" class="point-core" />
+                  </g>
+                  <g class="forecast-point" data-point="p36" tabindex="0" role="button" aria-label="36小时后节点，12月1日20时" aria-pressed="false">
+                    <circle class="point-hit" cx="454" cy="354" r="64" />
+                    <circle class="point-ring" cx="454" cy="354" r="9" />
+                    <circle cx="454" cy="354" r="3" class="point-core" />
+                  </g>
+                  <g class="forecast-point" data-point="p48" tabindex="0" role="button" aria-label="48小时后节点，12月2日08时" aria-pressed="false">
+                    <circle class="point-hit" cx="353" cy="386" r="64" />
+                    <circle class="point-ring" cx="353" cy="386" r="9" />
+                    <circle cx="353" cy="386" r="3" class="point-core" />
+                  </g>
+                </g>
+
+                <g class="map-key" aria-hidden="true">
+                  <line x1="653" y1="510" x2="690" y2="510" class="key-line" />
+                  <text x="700" y="514">预报路径</text>
+                  <line x1="653" y1="534" x2="690" y2="534" class="key-dash" />
+                  <text x="700" y="538">不确定性范围</text>
+                </g>
+              </svg>
+
+              <div class="map-note">
+                <svg class="icon" aria-hidden="true"><use href="#icon-crosshair"></use></svg>
+                示意地图 · 非真实地理测绘
+              </div>
+            </div>
+
+            <div class="forecast-rail" aria-labelledby="forecast-title">
+              <div class="forecast-rail__heading">
+                <div>
+                  <p class="eyebrow">节点详情</p>
+                  <h3 id="forecast-title">未来路径</h3>
+                </div>
+                <span>演示</span>
+              </div>
+
+              <div class="forecast-list" role="list" aria-label="预报节点列表">
+                <button class="forecast-item is-active" type="button" data-point="current" aria-pressed="true">
+                  <span class="node-line" aria-hidden="true"></span>
+                  <span class="forecast-item__time">当前 <strong>11/30 08:00</strong></span>
+                  <span class="forecast-item__place">西北太平洋</span>
+                  <span class="forecast-item__wind">48 m/s · 15 级</span>
+                </button>
+                <button class="forecast-item" type="button" data-point="p12" aria-pressed="false">
+                  <span class="node-line" aria-hidden="true"></span>
+                  <span class="forecast-item__time">+12h <strong>11/30 20:00</strong></span>
+                  <span class="forecast-item__place">台湾以东洋面</span>
+                  <span class="forecast-item__wind">52 m/s · 16 级</span>
+                </button>
+                <button class="forecast-item" type="button" data-point="p24" aria-pressed="false">
+                  <span class="node-line" aria-hidden="true"></span>
+                  <span class="forecast-item__time">+24h <strong>12/01 08:00</strong></span>
+                  <span class="forecast-item__place">台湾东北部近海</span>
+                  <span class="forecast-item__wind">50 m/s · 15 级</span>
+                </button>
+                <button class="forecast-item" type="button" data-point="p36" aria-pressed="false">
+                  <span class="node-line" aria-hidden="true"></span>
+                  <span class="forecast-item__time">+36h <strong>12/01 20:00</strong></span>
+                  <span class="forecast-item__place">福建北部沿海</span>
+                  <span class="forecast-item__wind">42 m/s · 14 级</span>
+                </button>
+                <button class="forecast-item" type="button" data-point="p48" aria-pressed="false">
+                  <span class="node-line" aria-hidden="true"></span>
+                  <span class="forecast-item__time">+48h <strong>12/02 08:00</strong></span>
+                  <span class="forecast-item__place">浙江南部近海</span>
+                  <span class="forecast-item__wind">33 m/s · 12 级</span>
+                </button>
+              </div>
+
+              <div class="forecast-detail" aria-live="polite">
+                <div class="forecast-detail__top">
+                  <span id="detailTime">11 月 30 日 08:00</span>
+                  <span id="detailTag">当前实况</span>
+                </div>
+                <strong id="detailPlace">西北太平洋</strong>
+                <dl>
+                  <div>
+                    <dt>最大风速</dt>
+                    <dd id="detailWind">48 米/秒</dd>
+                  </div>
+                  <div>
+                    <dt>风级</dt>
+                    <dd id="detailScale">15 级</dd>
+                  </div>
+                  <div>
+                    <dt>中心气压</dt>
+                    <dd id="detailPressure">935 hPa</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="actions-section" id="actions" aria-labelledby="actions-title">
+          <div class="section-heading section-heading--actions">
+            <div>
+              <p class="eyebrow">橙色预警行动提示（演示）</p>
+              <h2 id="actions-title">沿海居民现在做什么</h2>
+            </div>
+            <p class="section-aside">
+              以下为界面演示文案。真实场景请以属地政府、气象和应急部门发布的信息为准。
+            </p>
+          </div>
+
+          <ol class="action-grid">
+            <li>
+              <div class="action-icon action-icon--orange">
+                <svg class="icon" aria-hidden="true"><use href="#icon-radio"></use></svg>
+              </div>
+              <span class="action-step">01 · 保持关注</span>
+              <h3>盯住官方更新</h3>
+              <p>通过中央气象台和当地气象部门确认最新路径、预警等级和有效时间，不转发未经核实的消息。</p>
+            </li>
+            <li>
+              <div class="action-icon action-icon--blue">
+                <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+              </div>
+              <span class="action-step">02 · 居家准备</span>
+              <h3>加固并备好物资</h3>
+              <p>收回阳台易坠物，检查门窗和充电设备，准备饮水、食品、常用药品与照明用品。</p>
+            </li>
+            <li>
+              <div class="action-icon action-icon--yellow">
+                <svg class="icon" aria-hidden="true"><use href="#icon-waves"></use></svg>
+              </div>
+              <span class="action-step">03 · 远离风险</span>
+              <h3>不去海边和低洼处</h3>
+              <p>停止非必要滨海活动，远离堤岸、礁石、码头、河道及容易积水的低洼路段。</p>
+            </li>
+            <li>
+              <div class="action-icon action-icon--red">
+                <svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>
+              </div>
+              <span class="action-step">04 · 服从安排</span>
+              <h3>接到通知立即转移</h3>
+              <p>如属地发布转移通知，应按指定路线和安置点行动，照顾好老人、儿童和行动不便人员。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="source-section" id="source-disclaimer" aria-labelledby="source-title">
+          <div class="source-copy">
+            <p class="eyebrow">数据说明</p>
+            <h2 id="source-title">这是界面演示，不是预警发布</h2>
+            <p>
+              本页台风“青鸥”、蓝湾市、路径节点、风力数据及各级预警均为虚构样例。正式产品上线前必须接入获授权的官方数据，并显示真实发布时间、发布单位与原文链接。
+            </p>
+          </div>
+          <div class="official-links">
+            <p>需要真实信息时，请访问：</p>
+            <a href="https://typhoon.nmc.cn/web.html" target="_blank" rel="noreferrer">
+              中央气象台台风网
+              <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+            <a href="https://www.nmc.cn/" target="_blank" rel="noreferrer">
+              中央气象台
+              <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+            <a href="https://www.cma.gov.cn/" target="_blank" rel="noreferrer">
+              中国气象局
+              <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>台风实况与分级预警 · DEMO</strong>
+          <p>演示数据不对应任何真实台风过程，不构成气象预警、应急指令或避险建议。</p>
+        </div>
+        <span>2026-11-30 · 仅用于产品界面评审</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">演示简报已复制</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
